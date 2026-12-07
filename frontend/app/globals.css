@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400..700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #f3f6f6;
+  --foreground: #14212a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque", "Onest", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Firuza (turquoise) - asosiy rang */
+@theme {
+  --color-brand-50: #eef7f7;
+  --color-brand-100: #d4ecec;
+  --color-brand-200: #a9d9da;
+  --color-brand-300: #74bec1;
+  --color-brand-400: #3f9fa4;
+  --color-brand-500: #1f8389;
+  --color-brand-600: #136b72;
+  --color-brand-700: #11565c;
+  --color-brand-800: #0f4549;
+  --color-brand-900: #0c353a;
+  --color-brand-950: #07262a;
+
+  /* Narx yorlig'i sarisi - qo'shimcha rang */
+  --color-sun-100: #fdf0c2;
+  --color-sun-300: #f9d65c;
+  --color-sun-400: #f6c026;
+  --color-sun-500: #e6aa08;
+
+  /* Kulrang shkalasi: sovuq, firuzaga moyil */
+  --color-slate-50: #f5f7f7;
+  --color-slate-100: #eaeef0;
+  --color-slate-200: #d9e0e3;
+  --color-slate-300: #bcc7cc;
+  --color-slate-400: #8e9ea5;
+  --color-slate-500: #667881;
+  --color-slate-600: #4b5c65;
+  --color-slate-700: #36464f;
+  --color-slate-800: #223039;
+  --color-slate-900: #14212a;
+  --color-slate-950: #0b141a;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400;
+  }
+  .btn-danger {
+    @apply bg-white text-rose-600 ring-1 ring-rose-200 hover:bg-rose-50;
+  }
+  .btn-success {
+    @apply bg-emerald-600 text-white hover:bg-emerald-700;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-100;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white;
+  }
+
+  /* Hero fonidagi geometrik katak (sharq naqshiga ishora) */
+  .tile-pattern {
+    background-image:
+      linear-gradient(45deg, transparent calc(50% - 0.5px), rgb(255 255 255 / 0.09) calc(50% - 0.5px), rgb(255 255 255 / 0.09) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(-45deg, transparent calc(50% - 0.5px), rgb(255 255 255 / 0.09) calc(50% - 0.5px), rgb(255 255 255 / 0.09) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(0deg, transparent calc(50% - 0.5px), rgb(255 255 255 / 0.09) calc(50% - 0.5px), rgb(255 255 255 / 0.09) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(90deg, transparent calc(50% - 0.5px), rgb(255 255 255 / 0.09) calc(50% - 0.5px), rgb(255 255 255 / 0.09) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    background-size: 56px 56px;
+    -webkit-mask-image: linear-gradient(to left, #000 15%, transparent 75%);
+    mask-image: linear-gradient(to left, #000 15%, transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
